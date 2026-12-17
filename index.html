@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小姨的团聚日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, a family keepsake — few words, lots of air
+   IDEA: an old red-covered family photo album (照相簿) with photo corners
+   PICTURE: the laughing portrait of 小姨, mounted like a print with corners
+   COLOUR+TYPE: paper white ground, deep album red, her green scarf as the accent; Noto Serif SC titles, Noto Sans SC body
+   LAYOUT: cover band, then three chapters (上午 老宅 / 中午 饭店 / 下午 麻将), sticky music bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1b1311);--paper:light-dark(#fffdf8,#261a17);--ink:light-dark(#2a1a16,#f4e9e2);--soft:light-dark(#7a645c,#bba59b);--red:light-dark(#9e1c1c,#d9534a);--deep:light-dark(#7d1515,#3a1714);--leaf:#a6cf3a;--line:light-dark(#eadfd2,#3c2a25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--deep);color:#fff6ef;padding:clamp(28px,5vw,72px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;border-radius:0 0 28px 28px}
+.coverwrap{background:var(--deep)}
+.cover .kick{color:var(--leaf);font-weight:500;margin:0 0 14px}
+.cover h1{font-size:clamp(36px,6vw,56px);color:#fff}
+.cover p.sub{font-size:17px;margin:18px 0 26px;color:#f1d9cf;max-width:30em}
+.start{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--leaf);color:#1e2a05;font-weight:500;font-size:17px;cursor:pointer}
+.start svg{width:18px;height:18px}
+.print{position:relative;background:#fffdf8;padding:12px 12px 44px;transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.35);margin:0;cursor:zoom-in}
+.print img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.print figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#6b4d43;font-family:"Noto Serif SC",serif}
+.print::before,.print::after{content:"";position:absolute;width:34px;height:34px;background:var(--red)}
+.print::before{top:4px;left:4px;clip-path:polygon(0 0,100% 0,0 100%)}
+.print::after{top:4px;right:4px;clip-path:polygon(0 0,100% 0,100% 100%)}
+@media(max-width:700px){.cover{grid-template-columns:1fr;border-radius:0 0 20px 20px}.print{order:-1;transform:rotate(-1deg)}}
+</style>
+<div class="coverwrap"><header class="cover">
+  <div>
+    <p class="kick">2023 年 11 月 18 日 · 唐官屯</p>
+    <h1>小姨的团聚日</h1>
+    <p class="sub">老一辈的兄弟姐妹难得聚齐。从上午老宅里的叙旧，到中午饭店的大合影，再到下午的一桌麻将，这一天的小姨都在这里。</p>
+    <button class="start" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>播放相册</button>
+  </div>
+  <figure class="print" id="coverPrint"><img src="photos/p30.jpg" alt="小姨开怀大笑"><figcaption>笑得最开心的一刻</figcaption></figure>
+</header></div>
+
+<style>
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:22px 16px 0}
+.nav a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--paper);font-size:15px}
+.nav a:hover{border-color:var(--red);color:var(--red)}
+.chap{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,14px) 8px}
+.chap h2{font-size:clamp(26px,3.4vw,34px);color:var(--red)}
+.chap .when{color:var(--soft);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:clamp(10px,1.6vw,18px)}
+.card{margin:0;background:var(--paper);padding:8px 8px 10px;border-radius:4px;box-shadow:0 1px 2px rgba(60,30,20,.12),0 6px 16px rgba(60,30,20,.08);cursor:zoom-in;border:0;text-align:left;display:block;width:100%;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.card span{display:block;font-size:14px;color:var(--soft);padding:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:5px 5px 6px}.card span{font-size:13px}}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:40px 16px 24px}
+</style>
+<nav class="nav" aria-label="章节"><a href="#morning">上午 · 老宅叙旧</a><a href="#noon">中午 · 饭店团圆</a><a href="#afternoon">下午 · 麻将时光</a></nav>
+<main id="chapters"></main>
+<footer>雪家族纪录片 · 小姨照片 · 共 <span id="count">55</span> 张</footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.ib{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ib.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ib svg{width:20px;height:20px}
+.ib[disabled]{opacity:.4;cursor:default}
+.bar select{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;max-width:420px}
+.bar .note{font-size:14px;color:var(--soft);flex:1}
+.eq{display:flex;gap:3px;align-items:end;height:18px;width:22px;flex:none}
+.eq i{width:4px;background:var(--leaf);height:30%;border-radius:2px}
+.playing .eq i{animation:eq 1s ease-in-out infinite}.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}.playing .eq i:nth-child(4){animation-delay:.6s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+</style>
+<div class="bar" id="bar"><div class="in">
+  <button class="ib" id="musicBtn" aria-label="音乐开关" title="音乐开关"></button>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <select id="trackSel" aria-label="选择音乐"></select>
+  <span class="note" id="musicNote" hidden>音乐稍后加入</span>
+  <button class="ib ghost" id="nextTrack" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></button>
+</div></div>
+<audio id="audio" preload="none"></audio>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:#120c0b;color:#fff;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .top{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+.lb .cap{flex:1;font-family:"Noto Serif SC",serif;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .num{color:#bba59b;font-size:14px;flex:none}
+.lb .ib{background:rgba(255,255,255,.12);color:#fff}
+.lb .ib.on{background:var(--leaf);color:#1e2a05}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;border:6px solid #fffdf8;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lb .side{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:12px}.lb .next{right:12px}
+@media(max-width:600px){.lb .side{display:none}.slide{padding:4px}.slide img{border-width:3px}}
+.lb .bottom{padding:8px 12px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片浏览">
+  <div class="top">
+    <span class="cap" id="lbCap"></span><span class="num" id="lbNum"></span>
+    <button class="ib" id="lbClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+  </div>
+  <div class="track" id="track"></div>
+  <button class="ib side prev" id="lbPrev" aria-label="上一张"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+  <button class="ib side next" id="lbNext" aria-label="下一张"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 16.6L10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+  <div class="bottom"><button class="ib" id="lbPlay" aria-label="自动播放" title="自动播放"></button></div>
+</div>
+
+<script>
+{
+const P=[["08","上午","等亲人上门"],["35","上午","门外望见客厅"],["33","上午","迎接亲人进门"],["34","上午","进门寒暄"],["03","上午","亲人进门来"],["09","上午","晚辈搀扶落座"],["04","上午","姐妹叙旧"],["15","上午","姐妹叙旧"],["16","上午","姐妹叙旧"],["17","上午","姐妹聊天"],["01","上午","拉家常"],["02","上午","采访小姨"],["07","上午","满屋子的亲人"],["05","上午","客厅合影"],["06","上午","客厅全家福"],["12","上午","沙发上的全家福"],["13","上午","沙发上的全家福"],["14","上午","沙发上的全家福"],["18","上午","和亲人合影"],["19","上午","和亲人合影"],["20","上午","和亲人合影"],["29","上午","并肩合影"],["30","上午","笑得最开心的一刻"],["31","上午","沙发合影"],["32","上午","小姨"],["10","上午","晚辈搀扶起身"],["11","上午","晚辈搀扶起身"],["36","饭店","亲人们到齐了"],["37","饭店","准备合影"],["38","饭店","雪家大合影"],["39","饭店","雪家大合影"],["40","饭店","雪家大合影"],["41","饭店","雪家大合影"],["42","饭店","雪家大合影"],["43","饭店","大合影，挥手！"],["44","饭店","和兄长说说话"],["45","饭店","和兄长说说话"],["46","饭店","和兄长说说话"],["47","饭店","和兄长说说话"],["48","饭店","老姐妹老兄弟合影"],["49","饭店","老姐妹老兄弟合影"],["50","饭店","老姐妹老兄弟合影"],["51","饭店","老姐妹老兄弟合影"],["52","饭店","老姐妹老兄弟合影"],["53","饭店","老姐妹老兄弟合影"],["54","饭店","老姐妹老兄弟合影"],["55","饭店","团圆饭"],["21","下午","下午的麻将局"],["22","下午","下午的麻将局"],["23","下午","下午的麻将局"],["24","下午","下午的麻将局"],["25","下午","下午的麻将局"],["26","下午","下午的麻将局"],["27","下午","下午的麻将局"],["28","下午","下午的麻将局"]];
+const CH=[["上午","morning","上午 · 老宅叙旧","兄弟姐妹陆续进门，小姨坐在沙发上，和大家聊不完的家常。"],["饭店","noon","中午 · 饭店团圆","全家人到饭店，拍下雪家大合影，再坐下吃一顿团圆饭。"],["下午","afternoon","下午 · 麻将时光","回到老宅，老姐妹老兄弟围坐一桌，打上几圈麻将。"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',noteOn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg>',noteOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 13.6V3h6v4h-4" fill="currentColor"/><circle cx="10" cy="17" r="3"/><path d="M3 3l18 18"/></svg>'};
+
+$('chapters').innerHTML=CH.map(([k,id,t,d])=>{const list=P.map((p,i)=>[p,i]).filter(([p])=>p[1]===k);return `<section class="chap" id="${id}"><h2>${t}</h2><p class="when">${d} · ${list.length} 张</p><div class="grid">${list.map(([p,i])=>`<button class="card" data-i="${i}"><img src="thumbs/p${p[0]}.jpg" alt="${esc(p[2])}" loading="lazy" width="480" height="320"><span>${esc(p[2])}</span></button>`).join('')}</div></section>`}).join('');
+$('count').textContent=P.length;
+
+/* ---------- lightbox ---------- */
+const lb=$('lb'),track=$('track');let cur=0,auto=null;
+track.innerHTML=P.map(p=>`<div class="slide"><img data-src="photos/p${p[0]}.jpg" alt="${esc(p[2])}"></div>`).join('');
+const slides=[...track.children];
+function load(i){for(const k of [i-1,i,i+1,i+2]){const s=slides[k];if(s){const im=s.firstElementChild;if(!im.src)im.src=im.dataset.src}}}
+function label(i){cur=i;load(i);$('lbCap').textContent=P[i][2];$('lbNum').textContent=`${i+1} / ${P.length}`}
+function go(i,smooth=true){i=(i+P.length)%P.length;label(i);track.scrollTo({left:i*track.clientWidth,behavior:smooth?'smooth':'auto'})}
+function open(i){lb.classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>go(i,false))}
+function close(){lb.classList.remove('open');document.body.style.overflow='';setAuto(false)}
+let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur)label(i)},80)});
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
+$('coverPrint').addEventListener('click',()=>open(P.findIndex(p=>p[0]==='30')));
+$('lbClose').onclick=close;$('lbPrev').onclick=()=>{go(cur-1);restart()};$('lbNext').onclick=()=>{go(cur+1);restart()};
+function setAuto(on){clearInterval(auto);auto=on?setInterval(()=>go(cur+1),4500):null;$('lbPlay').innerHTML=on?IC.pause:IC.play;$('lbPlay').classList.toggle('on',on);$('lbPlay').setAttribute('aria-label',on?'暂停自动播放':'自动播放')}
+function restart(){if(auto)setAuto(true)}
+$('lbPlay').onclick=()=>setAuto(!auto);setAuto(false);
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowRight'){go(cur+1);restart()}else if(e.key==='ArrowLeft'){go(cur-1);restart()}else if(e.key==='Escape')close();else if(e.key===' '){e.preventDefault();setAuto(!auto)}});
+addEventListener('resize',()=>{if(lb.classList.contains('open'))go(cur,false)});
+
+/* ---------- music ---------- */
+const audio=$('audio'),sel=$('trackSel'),bar=$('bar');let tracks=[],want=false;
+let pref=null;try{pref=localStorage.getItem('album-music')}catch(e){}
+function drawBtn(){const on=!audio.paused;$('musicBtn').innerHTML=on?IC.noteOn:IC.noteOff;$('musicBtn').setAttribute('aria-pressed',on);bar.classList.toggle('playing',on)}
+function pick(i){if(!tracks.length)return;i=(i+tracks.length)%tracks.length;sel.value=i;audio.src=tracks[i].file;try{localStorage.setItem('album-track',i)}catch(e){}}
+async function play(){if(!tracks.length)return;if(!audio.src)pick(+sel.value||0);try{await audio.play()}catch(e){}drawBtn()}
+function stop(){audio.pause();drawBtn()}
+function savePref(v){try{localStorage.setItem('album-music',v)}catch(e){}}
+$('musicBtn').onclick=()=>{if(audio.paused){savePref('on');play()}else{savePref('off');stop()}};
+sel.onchange=()=>{const was=!audio.paused||want;pick(+sel.value);if(was)play()};
+$('nextTrack').onclick=()=>{pick(+sel.value+1);play()};
+audio.addEventListener('ended',()=>{pick(+sel.value+1);play()});
+audio.addEventListener('play',drawBtn);audio.addEventListener('pause',drawBtn);
+$('startBtn').onclick=()=>{if(pref!=='off')play();open(0);setAuto(true)};
+const LOCAL=[{"title":"不如见一面 · 海来阿木","file":"music/m1.mp3"},{"title":"落笔人生 · 绮梦笙歌","file":"music/m2.mp3"},{"title":"活在当下 · 心栖原野","file":"music/m3.mp3"}];
+fetch('music/tracks.json').then(r=>r.ok?r.json():LOCAL).catch(()=>LOCAL).then(t=>{
+  tracks=Array.isArray(t)?t:[];
+  sel.innerHTML=tracks.map((x,i)=>`<option value="${i}">${esc(x.title)}</option>`).join('');
+  const none=!tracks.length;sel.hidden=none;$('musicNote').hidden=!none;$('musicBtn').disabled=none;$('nextTrack').disabled=none||tracks.length<2;
+  let last=0;try{last=+localStorage.getItem('album-track')||0}catch(e){}
+  if(!none)sel.value=Math.min(last,tracks.length-1);
+  drawBtn();
+});
+}
+</script>
+</body>
+</html>
