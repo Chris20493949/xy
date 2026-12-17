@@ -160,17 +160,18 @@ function stop(){audio.pause();drawBtn()}
 function savePref(v){try{localStorage.setItem('album-music',v)}catch(e){}}
 $('musicBtn').onclick=()=>{if(audio.paused){savePref('on');play()}else{savePref('off');stop()}};
 sel.onchange=()=>{const was=!audio.paused||want;pick(+sel.value);if(was)play()};
-$('nextTrack').onclick=()=>{pick(+sel.value+1);play()};
-audio.addEventListener('ended',()=>{pick(+sel.value+1);play()});
+$('nextTrack').onclick=()=>{pick(rnd());play()};
+function rnd(){if(tracks.length<2)return 0;let i;do{i=Math.floor(Math.random()*tracks.length)}while(i===+sel.value);return i}
+audio.addEventListener('ended',()=>{pick(rnd());play()});
 audio.addEventListener('play',drawBtn);audio.addEventListener('pause',drawBtn);
 $('startBtn').onclick=()=>{if(pref!=='off')play();open(0);setAuto(true)};
+let kicked=false;const kick=e=>{if(kicked)return;kicked=true;['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,kick,true));if(e&&e.target&&e.target.closest&&e.target.closest('#musicBtn'))return;if(pref!=='off'&&audio.paused)play()};['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,kick,true));
 const LOCAL=[{"title":"不如见一面 · 海来阿木","file":"music/m1.mp3"},{"title":"落笔人生 · 绮梦笙歌","file":"music/m2.mp3"},{"title":"活在当下 · 心栖原野","file":"music/m3.mp3"}];
 fetch('music/tracks.json').then(r=>r.ok?r.json():LOCAL).catch(()=>LOCAL).then(t=>{
   tracks=Array.isArray(t)?t:[];
   sel.innerHTML=tracks.map((x,i)=>`<option value="${i}">${esc(x.title)}</option>`).join('');
   const none=!tracks.length;sel.hidden=none;$('musicNote').hidden=!none;$('musicBtn').disabled=none;$('nextTrack').disabled=none||tracks.length<2;
-  let last=0;try{last=+localStorage.getItem('album-track')||0}catch(e){}
-  if(!none)sel.value=Math.min(last,tracks.length-1);
+  if(!none)sel.value=Math.floor(Math.random()*tracks.length);
   drawBtn();
 });
 }
